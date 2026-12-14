@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Client Sécurisé - Coris Bank International</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #f3f4f6;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #1f2937;
+            line-height: 1.5;
+        }
+
+        .coris-navy {
+            background-color: #002D62;
+        }
+
+        .text-coris-navy {
+            color: #002D62;
+        }
+
+        .top-banner {
+            background-color: #002D62;
+            color: #ffffff;
+            font-size: 12px;
+            padding: 8px 16px;
+            position: relative;
+            z-index: 30;
+        }
+
+        .top-banner-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .top-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .tls-dropdown-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tls-btn {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tls-btn:hover {
+            background-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .tls-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            width: 270px;
+            max-width: calc(100vw - 32px);
+            background-color: #ffffff;
+            color: #1f2937;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 40;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .tls-menu.open {
+            display: block;
+        }
+
+        .tls-menu-title {
+            font-weight: 700;
+            color: #002D62;
+            margin: 0 0 6px 0;
+        }
+
+        .tls-menu p {
+            margin: 0 0 6px 0;
+            color: #4b5563;
+        }
+
+        .tls-menu p:last-child {
+            margin-bottom: 0;
+        }
+
+        .top-banner-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .live-clock {
+            font-family: monospace;
+            font-size: 11.5px;
+            background-color: rgba(255, 255, 255, 0.12);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #e2e8f0;
+        }
+
+        .country-right {
+            white-space: nowrap;
+        }
+
+        .header {
+            background-color: #ffffff;
+            border-bottom: 4px solid #dc2626;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .header-inner {
+            position: relative;
+            max-width: 1200px;
+            min-height: 112px;
+            margin: 0 auto;
+            padding: 4px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            min-width: 0;
+            flex: 1 1 auto;
+            height: 100%;
+        }
+
+        .brand-logo-img {
+            height: 104px;
+            width: auto;
+            max-width: min(380px, calc(100% - 110px));
+            object-fit: contain;
+            border-radius: 6px;
+            display: block;
+        }
+
+        .logout-btn {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            z-index: 5;
+        }
+
+        .logout-btn:hover {
+            background-color: #fee2e2;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 16px;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e7eb;
+            max-width: 100%;
+        }
+
+        .login-card {
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 28px 24px;
+        }
+
+        .login-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #002D62;
+            text-align: center;
+            margin: 0 0 6px 0;
+        }
+
+        .login-subtitle {
+            font-size: 13px;
+            color: #6b7280;
+            text-align: center;
+            margin: 0 0 20px 0;
+        }
+
+        .error-box {
+            background-color: #fee2e2;
+            border: 1px solid #f87171;
+            color: #b91c1c;
+            font-size: 13px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #002D62;
+            box-shadow: 0 0 0 2px rgba(0, 45, 98, 0.2);
+        }
+
+        .forgot-link-wrap {
+            text-align: right;
+            margin-bottom: 16px;
+        }
+
+        .forgot-link {
+            font-size: 12px;
+            color: #002D62;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: #002D62;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #001f44;
+        }
+
+        .security-footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #f3f4f6;
+            text-align: center;
+        }
+
+        .security-label {
+            display: block;
+            font-size: 10px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .security-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .dot-green {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #22c55e;
+            box-shadow: 0 0 8px 2px rgba(34, 197, 94, 0.85);
+            flex-shrink: 0;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .hero-banner {
+            background-color: #002D62;
+            color: #ffffff;
+            padding: 24px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .hero-main {
+            min-width: 0;
+            flex: 1 1 280px;
+        }
+
+        .hero-title {
+            font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            line-height: 1.25;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .hero-holder {
+            font-size: clamp(1.1rem, 3.8vw, 1.35rem);
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 14px 0;
+            line-height: 1.35;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .status-text-white {
+            color: #ffffff;
+        }
+
+        .summary-card {
+            padding: 20px;
+            border-left: 4px solid #002D62;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #002D62;
+            margin: 0 0 4px 0;
+        }
+
+        .meta-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .meta-sub {
+            font-size: 13px;
+            color: #6b7280;
+            margin: 4px 0 0 0;
+        }
+
+        .total-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 16px;
+            border-radius: 6px;
+            text-align: right;
+        }
+
+        .total-amount {
+            font-size: 26px;
+            font-weight: 900;
+            color: #002D62;
+            margin: 4px 0 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .total-currency {
+            font-size: 15px;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .funds-alert-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+            background-color: #fefce8;
+            border: 1px solid #fde047;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #854d0e;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        .warning-triangle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 18px;
+            background-color: #facc15;
+            color: #dc2626;
+            font-weight: 900;
+            font-size: 13px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            padding-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .beneficiaries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .ben-card {
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 3px solid #002D62;
+        }
+
+        .corner-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-bottom-left-radius: 8px;
+            text-transform: uppercase;
+        }
+
+        .tag-priority {
+            background-color: #dc2626;
+        }
+
+        .tag-legal {
+            background-color: #002D62;
+        }
+
+        .pill-amber {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #991b1b;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .pill-blue {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1e40af;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .ben-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: #111827;
+            margin: 10px 0 4px 0;
+        }
+
+        .ben-role {
+            font-size: 13px;
+            font-weight: 600;
+            color: #4b5563;
+            margin: 0 0 10px 0;
+        }
+
+        .ben-desc {
+            font-size: 13.5px;
+            color: #374151;
+            margin: 0 0 16px 0;
+        }
+
+        .allocation-box {
+            padding: 16px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .alloc-amber {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
+        .alloc-blue {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .alloc-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .alloc-amount {
+            font-size: 22px;
+            font-weight: 800;
+            color: #002D62;
+        }
+
+        .btn-action-wrap {
+            margin-top: 16px;
+            text-align: right;
+        }
+
+        .btn-doc {
+            background-color: #002D62;
+            color: #ffffff;
+            border: none;
+            padding: 14px 18px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+        }
+
+        .btn-doc:hover {
+            background-color: #001f44;
+        }
+
+        .status-valid {
+            background-color: #16a34a;
+            color: #ffffff;
+            border: 1px solid #15803d;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        .status-suspended {
+            background-color: #dc2626;
+            color: #ffffff;
+            border: 1px solid #b91c1c;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        @keyframes strong-pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 153, 0, 0.7);
+            }
+            50% {
+                opacity: 0.55;
+                transform: scale(1.06);
+                box-shadow: 0 0 12px 4px rgba(255, 153, 0, 0.5);
+            }
+        }
+
+        .status-pending {
+            background-color: #FF9900;
+            color: #ffffff;
+            border: 2px solid #e67300;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: inline-block;
+            animation: strong-pulse 1.3s infinite;
+        }
+
+        .status-waiting {
+            background-color: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        .table-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .table-title {
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #002D62;
+            margin: 0;
+        }
+
+        .table-sub {
+            font-size: 13px;
+            color: #6b7280;
+            margin: 2px 0 0 0;
+        }
+
+        .sync-badge {
+            font-size: 12px;
+            font-family: monospace;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: #002D62;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        thead th {
+            background-color: #f3f4f6;
+            color: #4b5563;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 12px 16px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+
+        .audit-card {
+            padding: 20px;
+            border-left: 4px solid #002D62;
+        }
+
+        .audit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .audit-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #002D62;
+            margin: 0;
+        }
+
+        .audit-toggle-btn {
+            background-color: #e6f0fa;
+            color: #002D62;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .audit-toggle-btn:hover {
+            background-color: #d4e6f8;
+        }
+
+        .audit-list {
+            border-left: 2px solid #002D62;
+            padding-left: 16px;
+            margin-left: 6px;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-size: 13px;
+        }
+
+        .audit-date {
+            font-family: monospace;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .audit-text {
+            margin: 4px 0 0 0;
+            color: #1f2937;
+            font-weight: 500;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.65);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            z-index: 50;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 720px;
+            border-radius: 8px;
+            border-top: 8px solid #002D62;
+            padding: 24px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: none;
+            border: none;
+            font-size: 26px;
+            font-weight: 700;
+            color: #6b7280;
+            cursor: pointer;
+        }
+
+        .doc-head {
+            border-bottom: 2px solid #002D62;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .doc-logo-img {
+            height: 56px;
+            width: auto;
+            max-width: 240px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .doc-title {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 800;
+            color: #002D62;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-decoration-color: #dc2626;
+            margin: 0 0 20px 0;
+        }
+
+        .doc-body p {
+            font-size: 14px;
+            color: #1f2937;
+            margin: 0 0 14px 0;
+        }
+
+        .doc-list {
+            margin: 10px 0 16px 0;
+            padding-left: 20px;
+            font-size: 14px;
+            color: #1f2937;
+        }
+
+        .doc-list li {
+            margin-bottom: 8px;
+        }
+
+        .doc-info-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #002D62;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            margin: 14px 0;
+            color: #1f2937;
+        }
+
+        .restriction-banner {
+            background-color: #fef2f2;
+            border: 1px solid #f87171;
+            color: #991b1b;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin: 12px 0;
+        }
+
+        .doc-sign-block {
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        .modal-actions {
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-print {
+            background-color: #002D62;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-close-modal {
+            background-color: #e5e7eb;
+            color: #1f2937;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #1f2937;
+            color: #9ca3af;
+            font-size: 12px;
+            padding: 24px 16px;
+            margin-top: 48px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Official Banner -->
+    <div class="top-banner">
+        <div class="top-banner-inner">
+            <div class="top-banner-left">
+                <strong>e-CORIS BANQUE EN LIGNE</strong>
+                <div class="tls-dropdown-wrap">
+                    <button type="button" class="tls-btn" onclick="toggleTlsMenu(event)" aria-expanded="false" aria-controls="tls-menu">
+                        <span>🔒 TLS actif</span>
+                        <span aria-hidden="true">▾</span>
+                    </button>
+                    <div id="tls-menu" class="tls-menu" role="region" aria-label="Détails du chiffrement TLS">
+                        <p class="tls-menu-title">Canal sécurisé TLS actif</p>
+                        <p><strong>Protocole :</strong> TLS 1.3 / Chiffrement 256-bits</p>
+                        <p><strong>État :</strong> Session chiffrée et vérifiée</p>
+                    </div>
+                </div>
+            </div>
+            <div class="top-banner-right">
+                <span id="live-clock" class="live-clock"></span>
+                <span class="country-right">Burkina Faso 🇧🇫</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-wrap">
+                <img src="https://i.imgur.com/gwMswP1.jpeg" alt="Logo" class="brand-logo-img">
+            </div>
+            <button id="logout-btn" class="logout-btn hidden" onclick="logout()">Déconnexion</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- Login Section -->
+        <div id="login-section" class="card login-card">
+            <h2 class="login-title">Espace Client Sécurisé</h2>
+            <p class="login-subtitle">Veuillez vous identifier pour accéder à votre compte courant</p>
+
+            <div id="login-error" class="error-box hidden">
+                Identifiant ou mot de passe incorrect.
+            </div>
+
+            <form onsubmit="event.preventDefault(); showDashboard();">
+                <div class="form-group">
+                    <label class="form-label" for="client-id">Identifiant Client</label>
+                    <input type="text" id="client-id" required class="form-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="access-code">Mot de passe</label>
+                    <input type="password" id="access-code" required class="form-input" autocomplete="off">
+                </div>
+                <div class="forgot-link-wrap">
+                    <a href="#" onclick="alert('Veuillez contacter votre gestionnaire de compte Coris Bank ou l\'assistance.'); return false;" class="forgot-link">
+                        Identifiant ou mot de passe oublié ?
+                    </a>
+                </div>
+                <button type="submit" class="btn-primary">S'identifier</button>
+            </form>
+
+            <div class="security-footer">
+                <span class="security-label">Sécurité &amp; Chiffrement</span>
+                <div class="security-pill">
+                    <span class="dot-green"></span>
+                    🔒 TLS actif (256-bits)
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="dashboard hidden">
+            <!-- Title Banner -->
+            <div class="hero-banner">
+                <div class="hero-main">
+                    <h1 class="hero-title">Espace Client &bull; Compte courant</h1>
+                    <p class="hero-holder">Jean-Claude KELEM</p>
+                    <div class="status-pill">
+                        <span class="dot-green"></span>
+                        <span class="status-text-white">Compte personnel actif</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Summary -->
+            <div class="card summary-card">
+                <div>
+                    <p class="meta-label">Titulaire du compte</p>
+                    <p class="meta-value">Jean-Claude KELEM</p>
+                    <p class="meta-sub">Compte courant • Zone Franc CFA (XOF)</p>
+                </div>
+                <div>
+                    <p class="meta-label">N° du compte de référence (RIB)</p>
+                    <p class="meta-value" style="font-family: monospace; font-size: 16px;">00148 01001 89451200451 62</p>
+                    <p class="meta-sub">Statut : Restriction temporaire de sécurité</p>
+                </div>
+                <div class="total-box">
+                    <p class="meta-label text-coris-navy">Solde du Compte</p>
+                    <p class="total-amount">14 640 700 <span class="total-currency">FCFA</span></p>
+                    <div class="funds-alert-row">
+                        <span class="warning-triangle">!</span>
+                        <span>Fonds intacts - Opérations sortantes suspendues</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="beneficiaries-grid">
+                <div class="card ben-card">
+                    <div>
+                        <div class="corner-tag tag-priority">Suspendu</div>
+                        <span class="pill-amber">Virements &amp; Transferts</span>
+                        <h2 class="ben-name">Effectuer un Virement</h2>
+                        <p class="ben-role">Virement national, UEMOA / CEMAC et international</p>
+                        <p class="ben-desc">
+                            L'interface de virement reste accessible, mais les opérations sortantes sont suspendues dans l'attente de la levée de la restriction de sécurité.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="allocation-box alloc-amber">
+                            <div>
+                                <span class="alloc-label">Plafond disponible</span>
+                                <span class="alloc-amount">0 FCFA</span>
+                            </div>
+                            <span class="status-suspended">Opérations sortantes suspendues</span>
+                        </div>
+                        <div class="btn-action-wrap">
+                            <button type="button" onclick="openDoc('virement')" class="btn-doc">
+                                Initier un virement
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card ben-card">
+                    <div>
+                        <div class="corner-tag tag-legal">Compte</div>
+                        <span class="pill-blue">Opérations &amp; Justificatifs</span>
+                        <h2 class="ben-name">Relevés &amp; Moyens de Paiement</h2>
+                        <p class="ben-role">Consultation du solde et suivi de la restriction</p>
+                        <p class="ben-desc">
+                            Consultez le détail de la restriction temporaire appliquée à votre compte courant et les démarches de déblocage auprès de votre agence.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="allocation-box alloc-blue">
+                            <div>
+                                <span class="alloc-label">Solde comptable</span>
+                                <span class="alloc-amount">14 640 700 FCFA</span>
+                            </div>
+                            <span class="status-valid">Consultation active</span>
+                        </div>
+                        <div class="btn-action-wrap">
+                            <button type="button" onclick="openDoc('restriction')" class="btn-doc">
+                                Voir le détail de la restriction
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operations & Restriction Table -->
+            <div class="card" style="overflow: hidden;">
+                <div class="table-header">
+                    <div>
+                        <h3 class="table-title">État du Compte &amp; Suivi des Restrictions</h3>
+                        <p class="table-sub">Informations de contrôle et disponibilité des fonctionnalités</p>
+                    </div>
+                    <span class="sync-badge">Dernière mise à jour : 07 Déc. 2026</span>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fonctionnalité / Étape</th>
+                                <th>Service Responsable</th>
+                                <th>Statut</th>
+                                <th>Détail &amp; Message de restriction</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Accès &amp; Consultation du solde</strong></td>
+                                <td>
+                                    <strong class="text-coris-navy" style="display:block;">e-Coris Banque</strong>
+                                    <small style="color:#6b7280;">Espace Client En Ligne</small>
+                                </td>
+                                <td><span class="status-valid">✓ Actif</span></td>
+                                <td style="font-size:13px; color:#4b5563;">
+                                    Consultation du solde (14 640 700 FCFA) et de l'historique disponible normalement pour Jean-Claude KELEM.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Opérations sortantes &amp; Virements</strong></td>
+                                <td>
+                                    <strong class="text-coris-navy" style="display:block;">Direction de la Conformité</strong>
+                                    <small style="color:#6b7280;">Contrôle des Opérations</small>
+                                </td>
+                                <td><span class="status-suspended">Opérations sortantes suspendues</span></td>
+                                <td style="font-size:13px; color:#4b5563;">
+                                    <strong>Restriction active :</strong> Les opérations sortantes sont suspendues sur ce compte courant depuis le 7 décembre 2026. Veuillez contacter votre conseiller ou le service conformité pour régularisation.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Paiements &amp; Retraits déplacés</strong></td>
+                                <td>
+                                    <strong class="text-coris-navy" style="display:block;">Sécurité Monétique</strong>
+                                    <small style="color:#6b7280;">Surveillance des connexions</small>
+                                </td>
+                                <td><span class="status-pending">⏳ Surveillé</span></td>
+                                <td style="font-size:13px; color:#4b5563;">
+                                    Vérification de sécurité en cours suite à une activité / connexion nécessitant confirmation. Le solde reste libellé en francs CFA (XOF).
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Levée de la restriction temporaire</strong></td>
+                                <td>
+                                    <strong class="text-coris-navy" style="display:block;">Agence / Gestionnaire</strong>
+                                    <small style="color:#6b7280;">Validation finale</small>
+                                </td>
+                                <td><span class="status-waiting">En attente</span></td>
+                                <td style="font-size:13px; color:#4b5563;">
+                                    La réactivation complète des opérations sortantes interviendra dès validation des éléments justificatifs par votre gestionnaire de compte.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Collapsible Audit Log -->
+            <div class="card audit-card">
+                <div class="audit-header">
+                    <h3 class="audit-title">Journal d'Audit &amp; Historique des Opérations Système</h3>
+                    <button type="button" id="audit-toggle-btn" class="audit-toggle-btn" onclick="toggleAuditLog()" aria-expanded="false" aria-controls="audit-list">
+                        Afficher le journal
+                    </button>
+                </div>
+                <div id="audit-list" class="audit-list hidden">
+                    <div>
+                        <span class="audit-date">07 Déc. 2026 - 14:00</span>
+                        <p class="audit-text"><strong class="text-coris-navy">[Sécurité]</strong> Application de la restriction temporaire de sécurité (opérations sortantes suspendues) sur le compte courant de Jean-Claude KELEM.</p>
+                    </div>
+                    <div>
+                        <span class="audit-date">03 Déc. 2026 - 09:30</span>
+                        <p class="audit-text"><strong class="text-coris-navy">[Conformité]</strong> Contrôle périodique du dossier et vérification des opérations sur le compte courant de Jean-Claude KELEM.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Document / Restriction Preview -->
+    <div id="doc-modal" class="modal-backdrop" onclick="closeDoc(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeDoc()" class="modal-close">&times;</button>
+            <div id="modal-body"></div>
+            <div class="modal-actions">
+                <button type="button" onclick="window.print()" class="btn-print">Imprimer / Exporter PDF</button>
+                <button type="button" onclick="closeDoc()" class="btn-close-modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong style="color:#ffffff; display:block; margin-bottom:4px;">CORIS BANK INTERNATIONAL — Siège Social</strong>
+                <span>Ouagadougou, Burkina Faso • RCCM BF OUA 2008 B 1024</span>
+            </div>
+            <div style="text-align:right;">
+                <span style="display:block; margin-bottom:4px;">Portail sécurisé réservé aux titulaires de compte</span>
+                <span>© Copyright 2026 Coris Bank International. Tous droits réservés.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const VALID_ID = "jean-claude-kelem";
+        const VALID_CODE = "93821406";
+        const SESSION_KEY = "coris_session_active";
+
+        function updateLiveClock() {
+            const clockEl = document.getElementById('live-clock');
+            if (!clockEl) return;
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('fr-FR', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('fr-FR', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            clockEl.textContent = `${dateStr} • ${timeStr}`;
+        }
+
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+
+        function toggleTlsMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('tls-menu');
+            const btn = event && event.currentTarget;
+            const isOpen = menu.classList.toggle('open');
+            if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        document.addEventListener('click', function () {
+            const menu = document.getElementById('tls-menu');
+            if (menu && menu.classList.contains('open')) {
+                menu.classList.remove('open');
+                const btn = document.querySelector('.tls-btn');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        function toggleAuditLog() {
+            const list = document.getElementById('audit-list');
+            const btn = document.getElementById('audit-toggle-btn');
+            const isHidden = list.classList.toggle('hidden');
+            btn.textContent = isHidden ? 'Afficher le journal' : 'Replier le journal';
+            btn.setAttribute('aria-expanded', String(!isHidden));
+        }
+
+        function renderLoggedInState(shouldScroll) {
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('logout-btn').classList.remove('hidden');
+            if (shouldScroll) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function showDashboard() {
+            const enteredId = document.getElementById('client-id').value.trim();
+            const enteredCode = document.getElementById('access-code').value.trim();
+            const errorBox = document.getElementById('login-error');
+
+            if (enteredId === VALID_ID && enteredCode === VALID_CODE) {
+                try {
+                    sessionStorage.setItem(SESSION_KEY, '1');
+                } catch (e) {}
+                renderLoggedInState(true);
+            } else {
+                errorBox.classList.remove('hidden');
+                document.getElementById('access-code').value = '';
+            }
+        }
+
+        function logout() {
+            try {
+                sessionStorage.removeItem(SESSION_KEY);
+            } catch (e) {}
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('logout-btn').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+            document.getElementById('client-id').value = '';
+            document.getElementById('access-code').value = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkSession() {
+            try {
+                if (sessionStorage.getItem(SESSION_KEY) === '1') {
+                    renderLoggedInState(false);
+                } else {
+                    document.getElementById('login-section').classList.remove('hidden');
+                }
+            } catch (e) {
+                document.getElementById('login-section').classList.remove('hidden');
+            }
+        }
+
+        checkSession();
+
+        function openDoc(type) {
+            const modal = document.getElementById('doc-modal');
+            const body = document.getElementById('modal-body');
+
+            if (type === 'virement') {
+                body.innerHTML = `
+                    <div class="doc-head">
+                        <img src="https://i.imgur.com/gwMswP1.jpeg" alt="Logo" class="doc-logo-img">
+                        <div style="text-align:right; font-size:12px; color:#4b5563;">
+                            <strong>Réf : VIR-BLOCK-2026-849</strong><br/>
+                            Mise à jour : 7 Décembre 2026
+                        </div>
+                    </div>
+
+                    <h2 class="doc-title">
+                        Restriction Temporaire — Opérations Sortantes Suspendues
+                    </h2>
+
+                    <div class="doc-body">
+                        <div class="restriction-banner">
+                            <strong>Opérations sortantes suspendues :</strong> L'exécution des débits et virements depuis le compte courant n° <strong>00148 01001 89451200451 62</strong> au nom de <strong>Jean-Claude KELEM</strong> est temporairement suspendue.
+                        </div>
+                        <p>
+                            Le solde de votre compte s'élève à <strong>14 640 700 FCFA</strong>. Bien que votre espace client reste accessible en consultation et que les opérations entrantes demeurent autorisées, tout ordre de virement ou débit est suspendu jusqu'à la levée de la restriction temporaire par votre gestionnaire de compte.
+                        </p>
+                    </div>
+
+                    <div class="doc-sign-block">
+                        <strong class="text-coris-navy" style="display:block;">Service Conformité &amp; Gestion de Compte</strong>
+                        <span style="font-size:12px; color:#6b7280;">Coris Bank International</span>
+                    </div>
+                `;
+            } else if (type === 'restriction') {
+                body.innerHTML = `
+                    <div class="doc-head">
+                        <img src="https://i.imgur.com/gwMswP1.jpeg" alt="Logo" class="doc-logo-img">
+                        <div style="text-align:right; font-size:12px; color:#4b5563;">
+                            <strong>Réf : RST-SEC-2026-1207</strong><br/>
+                            Mise à jour : 7 Décembre 2026
+                        </div>
+                    </div>
+
+                    <h2 class="doc-title">
+                        Notification Officielle de Restriction Temporaire de Sécurité
+                    </h2>
+
+                    <div class="doc-body">
+                        <div class="doc-info-box">
+                            <strong>Titulaire :</strong> Jean-Claude KELEM<br/>
+                            <strong>Compte courant (RIB) :</strong> 00148 01001 89451200451 62 (XOF)<br/>
+                            <strong>Solde constaté :</strong> 14 640 700 FCFA<br/>
+                            <strong>Date d'effet :</strong> 7 Décembre 2026
+                        </div>
+
+                        <p>
+                            Monsieur <strong>Jean-Claude KELEM</strong>,
+                        </p>
+
+                        <p>
+                            Dans le cadre de nos procédures permanentes de sécurité bancaire, de prévention de la fraude et de conformité réglementaire applicables aux établissements de crédit en zone UEMOA, nous portons à votre connaissance l'application d'une <strong>restriction temporaire des opérations sortantes</strong> sur votre compte courant n° <strong>00148 01001 89451200451 62</strong>.
+                        </p>
+
+                        <div class="restriction-banner">
+                            <strong>Portée de la mesure :</strong> Les virements émis (nationaux, UEMOA/CEMAC et internationaux), retraits déplacés et ordres de débit sont temporairement suspendus. L'intégralité de votre solde (<strong>14 640 700 FCFA</strong>) reste préservée sur votre compte en francs CFA (XOF).
+                        </div>
+
+                        <p><strong>Ce qui reste actif ou suspendu durant cette période :</strong></p>
+                        <ul class="doc-list">
+                            <li><strong>Consultation et suivi :</strong> L'accès à votre espace client e-Coris, la consultation de votre solde et l'édition de vos relevés restent disponibles.</li>
+                            <li><strong>Opérations entrantes :</strong> La réception de fonds sur votre compte demeure autorisée sous réserve des contrôles d'usage.</li>
+                            <li><strong>Opérations sortantes :</strong> Tout ordre de paiement ou de transfert sortant est bloqué jusqu'à validation du dossier par nos services compétents.</li>
+                        </ul>
+
+                        <p><strong>Procédure de régularisation et de levée de restriction :</strong></p>
+                        <ul class="doc-list">
+                            <li>Prenez attache avec votre gestionnaire de compte ou avec la Direction de la Conformité / Sécurité Monétique en rappelant la référence <strong>RST-SEC-2026-1207</strong>.</li>
+                            <li>Transmettez les pièces justificatives ou confirmations d'activité demandées afin de permettre la vérification complète de votre dossier.</li>
+                            <li>Dès validation de ces éléments, la levée de la restriction et la réactivation des opérations sortantes seront traitées dans les meilleurs délais.</li>
+                        </ul>
+
+                        <p>
+                            Nous vous remercions pour votre compréhension et votre collaboration dans le maintien d'un niveau élevé de sécurité autour de votre compte.
+                        </p>
+                    </div>
+
+                    <div class="doc-sign-block">
+                        <strong class="text-coris-navy" style="display:block;">Direction de la Conformité, des Opérations &amp; de la Sécurité Client</strong>
+                        <span style="font-size:12px; color:#6b7280;">Coris Bank International — Siège Social, Ouagadougou (Burkina Faso)</span>
+                    </div>
+                `;
+            }
+
+            modal.classList.add('open');
+        }
+
+        function closeDoc(event) {
+            if (event) event.stopPropagation();
+            document.getElementById('doc-modal').classList.remove('open');
+        }
+    </script>
+</body>
+</html>
